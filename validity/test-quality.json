@@ -109,6 +109,6 @@
    "reproduce": "python docs/number_check.py --check"
   }
  ],
- "outside_receipts": 13,
+ "outside_receipts": 23,
  "problems": []
 }

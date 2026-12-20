@@ -3,9 +3,9 @@
  "measured_from": "git log --pretty=%H<US>%ct<US>%s<US>%(trailers:key=Round,valueonly,separator=%x1F)%x1e",
  "counted": "closed rounds only: a round the log shows as still moving is printed and not written",
  "attribution": {
-  "by_footer": 355,
-  "by_subject": 361,
-  "unnumbered": 232,
+  "by_footer": 362,
+  "by_subject": 362,
+  "unnumbered": 310,
   "disagreements": [
    {
     "sha": "6274a201afe8",
@@ -4413,11 +4413,1103 @@
     "commit": "b4a4b80288bc",
     "read_from": "inline"
    }
+  },
+  {
+   "round": 113,
+   "sha": "0186f1871fc9",
+   "subject": "freeze: census v310, 813 files at 77c207ea",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "0840b6404884",
+   "subject": "Merge pull request #115 from SynomosAI/lgd-v13-additions",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "0a3f864b9501",
+   "subject": "Merge pull request #86 from SynomosAI/freeze/v310-20261216",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "0f09f4f6aece",
+   "subject": "wall 18 Anton dupkey",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "1202ba44279b",
+   "subject": "Update integrated-run.yml",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "14022c96796c",
+   "subject": "wall 22 trusthandoff",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "1654333d231c",
+   "subject": "w3c agent-identity #8: delegation-continuity 34/34 run record",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "1a4527296afc",
+   "subject": "Merge pull request #82 from SynomosAI/fg-tida-reports-20261216",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "1fa7ddfd174b",
+   "subject": "freeze: census v314, 821 files at 1fb47f65",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "1fb47f654436",
+   "subject": "Report wall: register Hernan Capucci outside rerun",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "204c9ceea89c",
+   "subject": "Merge pull request #106 from SynomosAI/archive-v316-aeoess-20261217",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "24cc9e2daa4b",
+   "subject": "fix: registry entries are not claim reviews; refresh outward probe",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "2b6ede74d2a4",
+   "subject": "Merge pull request #104 from SynomosAI/chatgpt-wall-20261217",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "2cc5b312ae2d",
+   "subject": "Add pinned FG-TIDA ITU reply checkers (themes#29, WG2#20 correction)",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "2d75492d7764",
+   "subject": "wall 16 Faruk receipt Owen filer",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "326d6e0112ad",
+   "subject": "Add pinned FG-TIDA thread scenario checks and run records",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "33ed4a39cd03",
+   "subject": "wall 17 Luna receipt",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "3d55410c7ba3",
+   "subject": "freeze v317 correction: exempt entries at named commit",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "3f0f57f2ebe6",
+   "subject": "Merge pull request #76 from SynomosAI/ezell-delegation-check-20261214",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "40c329189d9e",
+   "subject": "Merge pull request #93 from SynomosAI/workflow-20261216",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "42cd72ecb9cf",
+   "subject": "freeze: census v313, 821 files at 24cc9e2d",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "4a65bbe70bc0",
+   "subject": "freeze v319 wall17",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "526336c45d4b",
+   "subject": "fg-tida/AIMS 191: add optional clock-uncertainty extension with credit",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "56bb4aa7cc15",
+   "subject": "Merge pull request #81 from SynomosAI/six-value-check-20261215",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "5c3ffd74cda0",
+   "subject": "w3c ai-agent-protocol #54: 27-test auditability run record",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "5d70a530462b",
+   "subject": "archive v316 ship + aeoess wall receipt",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "63a7ce439962",
+   "subject": "archive record: ORB-v317 shipped, census v317 current",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "65eedb26b4ae",
+   "subject": "Add Luna/AIMS-11 and Memory UC-10 receiver checker",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "6709fdda9cef",
+   "subject": "record: issue #74",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "69360c7948cb",
+   "subject": "Update record-issue.yml",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "6e7aa690a7e3",
+   "subject": "freeze: census v312, 821 files at 69360c79",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "716d91d014f1",
+   "subject": "fix(env): name missing declared dependencies before the count",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "72d8d411344e",
+   "subject": "Merge pull request #113 from SynomosAI/fg-tida-20261219-clock-extension",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "74692fc46d6e",
+   "subject": "freeze: census v316, 821 files at 9a44f21f",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "77c207ea0c89",
+   "subject": "fix: re-bind R81 to the freeze date fix and re-render (#85)",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "79528f59952b",
+   "subject": "fix: register the 2026-12-15 checkers and re-render derived files (#83)",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "805b8db97293",
+   "subject": "Merge pull request #87 from SynomosAI/stacked-halt-check-20261216",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "809e0377291b",
+   "subject": "Merge pull request #88 from SynomosAI/fg-tida-itu-replies-20261216",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "831e1a6a6ae1",
+   "subject": "Report wall: register outside rerun receipts, auto-render counts",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "840a70d9fa5d",
+   "subject": "record: issue #78",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "89b87fd27c5c",
+   "subject": "hestia wall correction",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "8df57103aa8d",
+   "subject": "freeze v321 wall21",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "8e01aa746fe1",
+   "subject": "docs(four-value): note the v1.3 per-gate record and validity window",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "8e7cedb8b48b",
+   "subject": "stacked-halt: checker + vectors for mid-task halt conformance cases (12 cases, i",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "8eba48591846",
+   "subject": "record: ship ORB-v315.zip archive check",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "91cbd12737f4",
+   "subject": "Merge pull request #90 from SynomosAI/report-wall-20261216",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "91d2b5af4ff7",
+   "subject": "wall 21 vaara remora hestia",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "9593e5d7b8ea",
+   "subject": "Merge pull request #94 from SynomosAI/ci-green-20261216",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "98c59faa0356",
+   "subject": "freeze census v318 wall 16",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "9a44f21fba6e",
+   "subject": "report wall: register ChatGPT via Owen outside rerun 30/30 (email receipt, no pu",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "9dd33c00bddc",
+   "subject": "freeze: census v315, 821 files at acc1fced",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "a4ffe558aa8a",
+   "subject": "Merge pull request #112 from SynomosAI/w3c-ai-agent-protocol-20261219",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "a64b1f4ef6ad",
+   "subject": "record: issue #108",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "a6644c742a81",
+   "subject": "fg-tida 2026-12-19: transcription of three proposed D5 rows (11/11)",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "a800d5a7d4c8",
+   "subject": "freeze v322 wall22",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "acc1fced468f",
+   "subject": "fix: re-bind R2, register RC-0025, refresh outward declaration and derived files",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "adb0b955e26b",
+   "subject": "Merge pull request #92 from SynomosAI/freeze-v311-20261216",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "b0b8d8ae44b2",
+   "subject": "Merge pull request #79 from SynomosAI/luna-aims-uc10-check-20261215",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "b17c8a122355",
+   "subject": "ezell checker: add BND-03 refresh timeout / still-too-old companions",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "b99abbe7b010",
+   "subject": "Merge pull request #109 from SynomosAI/ezell-bnd03-two-cases-20261219",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "b9dbb045ad30",
+   "subject": "Add trust-anchor verdict checker for hash-envelope receipts",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "c08278247be6",
+   "subject": "Add Ezell delegation NEG checker (WIMSE interop)",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "c1a81b6b335b",
+   "subject": "Merge pull request #111 from SynomosAI/w3c-agent-identity-20261219",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "c4816ffe0b78",
+   "subject": "Merge pull request #102 from SynomosAI/ci-fix-20261216",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "c86d744e7f1d",
+   "subject": "freeze: census v317, 821 files at 5d70a530",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "ca31fd8a054f",
+   "subject": "freeze v320 wall18",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "cb7f962e9b82",
+   "subject": "Merge pull request #101 from SynomosAI/hernan-wall-20261216",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "ccbde77266c7",
+   "subject": "Merge pull request #110 from SynomosAI/fg-tida-20261219-hard-rows",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "d0f22cb7a810",
+   "subject": "freeze: census v311, 821 files at d1e61083",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "d1e61083fa86",
+   "subject": "fix: register 2026-12-16 checkers and receipts, re-render derived files",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "d6a2e9a64886",
+   "subject": "record: issue #107",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "d96c492e4624",
+   "subject": "record: issue #77",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "e574eaddc854",
+   "subject": "freeze v323",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "e57dda366b89",
+   "subject": "fix: freeze ledger line records the day the freeze is taken, not 2026-12-09 (#84",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "e7ba442c1f79",
+   "subject": "Add six-value receiver profile vectors",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "f12d2619be68",
+   "subject": "Merge pull request #105 from SynomosAI/archive-v316-aeoess-20261217",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "f58d101d10c6",
+   "subject": "Merge pull request #80 from SynomosAI/orie-trust-anchor-check-20261215",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "fca947d69bb6",
+   "subject": "Merge pull request #75 from SynomosAI/fix/env-deps-status-20261214",
+   "anchor": null,
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
   }
  ],
  "unnumbered_anchor": {
   "anchored": 165,
-  "unanchored": 67
+  "unanchored": 145
  },
  "boundary_drift": [
   {
@@ -7669,6 +8761,1020 @@
     "commit": "b4a4b80288bc",
     "read_from": "inline"
    }
+  },
+  {
+   "round": 113,
+   "sha": "0186f1871fc9",
+   "subject": "freeze: census v310, 813 files at 77c207ea",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "0840b6404884",
+   "subject": "Merge pull request #115 from SynomosAI/lgd-v13-additions",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "0a3f864b9501",
+   "subject": "Merge pull request #86 from SynomosAI/freeze/v310-20261216",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "0f09f4f6aece",
+   "subject": "wall 18 Anton dupkey",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "1202ba44279b",
+   "subject": "Update integrated-run.yml",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "14022c96796c",
+   "subject": "wall 22 trusthandoff",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "1654333d231c",
+   "subject": "w3c agent-identity #8: delegation-continuity 34/34 run record",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "1a4527296afc",
+   "subject": "Merge pull request #82 from SynomosAI/fg-tida-reports-20261216",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "1fa7ddfd174b",
+   "subject": "freeze: census v314, 821 files at 1fb47f65",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "1fb47f654436",
+   "subject": "Report wall: register Hernan Capucci outside rerun",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "204c9ceea89c",
+   "subject": "Merge pull request #106 from SynomosAI/archive-v316-aeoess-20261217",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "24cc9e2daa4b",
+   "subject": "fix: registry entries are not claim reviews; refresh outward probe",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "2b6ede74d2a4",
+   "subject": "Merge pull request #104 from SynomosAI/chatgpt-wall-20261217",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "2cc5b312ae2d",
+   "subject": "Add pinned FG-TIDA ITU reply checkers (themes#29, WG2#20 correction)",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "2d75492d7764",
+   "subject": "wall 16 Faruk receipt Owen filer",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "326d6e0112ad",
+   "subject": "Add pinned FG-TIDA thread scenario checks and run records",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "33ed4a39cd03",
+   "subject": "wall 17 Luna receipt",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "3d55410c7ba3",
+   "subject": "freeze v317 correction: exempt entries at named commit",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "3f0f57f2ebe6",
+   "subject": "Merge pull request #76 from SynomosAI/ezell-delegation-check-20261214",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "40c329189d9e",
+   "subject": "Merge pull request #93 from SynomosAI/workflow-20261216",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "42cd72ecb9cf",
+   "subject": "freeze: census v313, 821 files at 24cc9e2d",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "4a65bbe70bc0",
+   "subject": "freeze v319 wall17",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "526336c45d4b",
+   "subject": "fg-tida/AIMS 191: add optional clock-uncertainty extension with credit",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "56bb4aa7cc15",
+   "subject": "Merge pull request #81 from SynomosAI/six-value-check-20261215",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "5c3ffd74cda0",
+   "subject": "w3c ai-agent-protocol #54: 27-test auditability run record",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "5d70a530462b",
+   "subject": "archive v316 ship + aeoess wall receipt",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "63a7ce439962",
+   "subject": "archive record: ORB-v317 shipped, census v317 current",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "65eedb26b4ae",
+   "subject": "Add Luna/AIMS-11 and Memory UC-10 receiver checker",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "6709fdda9cef",
+   "subject": "record: issue #74",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "69360c7948cb",
+   "subject": "Update record-issue.yml",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "6e7aa690a7e3",
+   "subject": "freeze: census v312, 821 files at 69360c79",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "716d91d014f1",
+   "subject": "fix(env): name missing declared dependencies before the count",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "72d8d411344e",
+   "subject": "Merge pull request #113 from SynomosAI/fg-tida-20261219-clock-extension",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "74692fc46d6e",
+   "subject": "freeze: census v316, 821 files at 9a44f21f",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "77c207ea0c89",
+   "subject": "fix: re-bind R81 to the freeze date fix and re-render (#85)",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "79528f59952b",
+   "subject": "fix: register the 2026-12-15 checkers and re-render derived files (#83)",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "805b8db97293",
+   "subject": "Merge pull request #87 from SynomosAI/stacked-halt-check-20261216",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "809e0377291b",
+   "subject": "Merge pull request #88 from SynomosAI/fg-tida-itu-replies-20261216",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "831e1a6a6ae1",
+   "subject": "Report wall: register outside rerun receipts, auto-render counts",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "840a70d9fa5d",
+   "subject": "record: issue #78",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "89b87fd27c5c",
+   "subject": "hestia wall correction",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "8df57103aa8d",
+   "subject": "freeze v321 wall21",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "8e01aa746fe1",
+   "subject": "docs(four-value): note the v1.3 per-gate record and validity window",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "8e7cedb8b48b",
+   "subject": "stacked-halt: checker + vectors for mid-task halt conformance cases (12 cases, i",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "8eba48591846",
+   "subject": "record: ship ORB-v315.zip archive check",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "91cbd12737f4",
+   "subject": "Merge pull request #90 from SynomosAI/report-wall-20261216",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "91d2b5af4ff7",
+   "subject": "wall 21 vaara remora hestia",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "9593e5d7b8ea",
+   "subject": "Merge pull request #94 from SynomosAI/ci-green-20261216",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "98c59faa0356",
+   "subject": "freeze census v318 wall 16",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "9a44f21fba6e",
+   "subject": "report wall: register ChatGPT via Owen outside rerun 30/30 (email receipt, no pu",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "9dd33c00bddc",
+   "subject": "freeze: census v315, 821 files at acc1fced",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "a4ffe558aa8a",
+   "subject": "Merge pull request #112 from SynomosAI/w3c-ai-agent-protocol-20261219",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "a64b1f4ef6ad",
+   "subject": "record: issue #108",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "a6644c742a81",
+   "subject": "fg-tida 2026-12-19: transcription of three proposed D5 rows (11/11)",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "a800d5a7d4c8",
+   "subject": "freeze v322 wall22",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "acc1fced468f",
+   "subject": "fix: re-bind R2, register RC-0025, refresh outward declaration and derived files",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "adb0b955e26b",
+   "subject": "Merge pull request #92 from SynomosAI/freeze-v311-20261216",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "b0b8d8ae44b2",
+   "subject": "Merge pull request #79 from SynomosAI/luna-aims-uc10-check-20261215",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "b17c8a122355",
+   "subject": "ezell checker: add BND-03 refresh timeout / still-too-old companions",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "b99abbe7b010",
+   "subject": "Merge pull request #109 from SynomosAI/ezell-bnd03-two-cases-20261219",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "b9dbb045ad30",
+   "subject": "Add trust-anchor verdict checker for hash-envelope receipts",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "c08278247be6",
+   "subject": "Add Ezell delegation NEG checker (WIMSE interop)",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "c1a81b6b335b",
+   "subject": "Merge pull request #111 from SynomosAI/w3c-agent-identity-20261219",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "c4816ffe0b78",
+   "subject": "Merge pull request #102 from SynomosAI/ci-fix-20261216",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "c86d744e7f1d",
+   "subject": "freeze: census v317, 821 files at 5d70a530",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "ca31fd8a054f",
+   "subject": "freeze v320 wall18",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "cb7f962e9b82",
+   "subject": "Merge pull request #101 from SynomosAI/hernan-wall-20261216",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "ccbde77266c7",
+   "subject": "Merge pull request #110 from SynomosAI/fg-tida-20261219-hard-rows",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "d0f22cb7a810",
+   "subject": "freeze: census v311, 821 files at d1e61083",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "d1e61083fa86",
+   "subject": "fix: register 2026-12-16 checkers and receipts, re-render derived files",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "d6a2e9a64886",
+   "subject": "record: issue #107",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "d96c492e4624",
+   "subject": "record: issue #77",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "e574eaddc854",
+   "subject": "freeze v323",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "e57dda366b89",
+   "subject": "fix: freeze ledger line records the day the freeze is taken, not 2026-12-09 (#84",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "e7ba442c1f79",
+   "subject": "Add six-value receiver profile vectors",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "f12d2619be68",
+   "subject": "Merge pull request #105 from SynomosAI/archive-v316-aeoess-20261217",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "f58d101d10c6",
+   "subject": "Merge pull request #80 from SynomosAI/orie-trust-anchor-check-20261215",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
+  },
+  {
+   "round": 113,
+   "sha": "fca947d69bb6",
+   "subject": "Merge pull request #75 from SynomosAI/fix/env-deps-status-20261214",
+   "why": "no census has frozen this commit: it is at the open end",
+   "from": {
+    "version": 309,
+    "round": 113,
+    "commit": "ec25bba0d1d5",
+    "read_from": "head"
+   },
+   "to": null
   }
  ],
  "rendered_by": {
@@ -7676,16 +9782,16 @@
   "taken_at": "3aeca12d50780e8c33d7b76586f484e1ea352eb7",
   "instrument": "5598299b703494d78b41fb416dfe6b766c867225957315cc4c57da48d2ffaa7c"
  },
- "closed_rounds": 88,
- "commits": 948,
- "overhead_commits": 389,
- "overhead_share": 41.0,
+ "closed_rounds": 90,
+ "commits": 1034,
+ "overhead_commits": 397,
+ "overhead_share": 38.4,
  "kinds_total": {
-  "work": 559,
-  "bind": 97,
+  "work": 637,
+  "bind": 99,
   "freeze": 20,
-  "census": 178,
-  "render": 94
+  "census": 180,
+  "render": 98
  },
  "tail_commits": 94,
  "rounds": [
@@ -9463,6 +11569,124 @@
     "9ff6f8dd2c936d133132baf602e976125c820bd5",
     "c33ae7eae0132d4206a535ccbf87ed5e5924a225"
    ]
+  },
+  {
+   "round": 113,
+   "commits": 85,
+   "first": 1797146707,
+   "last": 1797724720,
+   "kinds": {
+    "work": 78,
+    "bind": 2,
+    "freeze": 0,
+    "census": 2,
+    "render": 3
+   },
+   "seconds": 578013,
+   "overhead": 7,
+   "tail": 0,
+   "tail_renders": 0,
+   "after_census": 79,
+   "after_shas": [
+    "54d09da25009914f0bb46ddfd464ddaf1b9c7e7e",
+    "6709fdda9cef8119d74c7e3b1d30d53921042849",
+    "716d91d014f15ed22c6b181c623048378cafaccf",
+    "fca947d69bb6f9ff9ee66ef38863dc234a08abb4",
+    "c08278247be64f461996937fb7fe2480e6bd4aa8",
+    "3f0f57f2ebe671e7992b8daa3f8d3e0e9b3c664f",
+    "d96c492e46242186ceb83addd61a17b1ab3ede5c",
+    "840a70d9fa5d3a50cea5febd69a545644c14e074",
+    "65eedb26b4ae8c300e80107febf7189a44f38ae0",
+    "b0b8d8ae44b2f2f887239dd8e6d14aaacf41674b",
+    "b9dbb045ad30922d3da31bc7ee4ba23c59ac3ce7",
+    "f58d101d10c64eb6b2c4b33f98229a834069cd05",
+    "e7ba442c1f79e69f285ff8c885fd977667b69e24",
+    "56bb4aa7cc15af8df2d84009af7277fd5e7ae7be",
+    "326d6e0112ad9d0d505f963d3709f0d6cd860b1d",
+    "1a4527296afc5dfa40f5b0e9af9b87b25f68a3cf",
+    "79528f59952b5f988dd19f7b65e1e624017f8c9f",
+    "e57dda366b8938b1b2237a9c402647c896cef560",
+    "77c207ea0c892784a3943cc18d3ef7d33252fd7d",
+    "0186f1871fc9a1072170a170a277d707e3340505",
+    "0a3f864b950178611a5dd81b3e6ea4b7d9df6dbb",
+    "8e7cedb8b48bc92f189c16845f755386bd7183aa",
+    "2cc5b312ae2d7ced65fd0fee5ca06a180fbfd83d",
+    "809e0377291b1233939d7a751d62f241f2f2d8a0",
+    "805b8db97293cf9cecf4c3bb0eb1bac62188ab6d",
+    "831e1a6a6ae121627e346e53033f903300b1bf0b",
+    "91cbd12737f40957d50ae283173c851be052bc86",
+    "d1e61083fa86bcfc21e54cc4d99e91ada89c4b27",
+    "d0f22cb7a81045fe3e414f4f2d4954905cc300f3",
+    "adb0b955e26ba635926020965f5a75b9fad38dec",
+    "1202ba44279b5881fb214a299d86b3563a467f35",
+    "69360c7948cb0659baf50c832c7f4eb16643d2fd",
+    "6e7aa690a7e3f9c3ea89eebdc56d2fa877d543d3",
+    "40c329189d9e54c2c3cce75fd0ef8cf0706f2ff1",
+    "24cc9e2daa4bbdd1acbc7107ce7586677bbdaeeb",
+    "42cd72ecb9cff5ade35a6580224f39218935e5ca",
+    "9593e5d7b8ea47c7572454dbe20bfcbed906f8b7",
+    "1fb47f654436a4bf59b56568bcf42053d024a970",
+    "1fa7ddfd174b7ebfaec8451ac8c7e05a10917ed8",
+    "cb7f962e9b82cfda1b20ca3e67c2a951f04726bf",
+    "acc1fced468f77c9b8514019fa402bfc4a2638c1",
+    "9dd33c00bddc2c5d7303c7b2e427363dd4a16d55",
+    "8eba485918469f5542ada07e12adc82dd36765d5",
+    "c4816ffe0b786e29ac9bdc5ef7f96df434693d30",
+    "9a44f21fba6e2b4ac8d2485c51fd6aa8bab92c1e",
+    "74692fc46d6ebdb267b522a39513719fb3001301",
+    "2b6ede74d2a4da4177943aa72e2620c0661f7b93",
+    "5d70a530462b450cb7bebbd95bf300b2e2b91618",
+    "c86d744e7f1d0ae8345e6d6f6033edf5ce5643c0",
+    "63a7ce439962677ee6e3fcbf2143ea101565448a",
+    "3d55410c7ba32616f49141405866d2a653802c77",
+    "f12d2619be68e75bd258ae98904259e92019cf87",
+    "2d75492d77640c2056e4d99078926a72e41c80ae",
+    "98c59faa0356f910e83c1f69d0df6e1659b0e84e",
+    "33ed4a39cd03d7ecfc756e61ed86b9ceb393ec38",
+    "4a65bbe70bc02f4f96fd78f0c3bccf78aadadb48",
+    "0f09f4f6aece32bf15f6df517da456985a55b127",
+    "ca31fd8a054f5894953d30e5281ac000cded4368",
+    "91d2b5af4ff791c57460f355f22e1934b7e4205f",
+    "8df57103aa8dd9a4fddebd47d636f7d042954bea",
+    "14022c96796cbcd38cc81fec41c4025b8aacd5df",
+    "a800d5a7d4c86fda5596cd18d8520907fddda1da",
+    "89b87fd27c5c2326a3efb1790b926cab7369e8ad",
+    "e574eaddc8545d8c7bb85ec0fd495495a85b55da",
+    "204c9ceea89c34503e920f6d81d7904882374271",
+    "d6a2e9a64886b298f5d01e989c28f170a3cb7a80",
+    "a64b1f4ef6ad038b464710dfbb3787203c16b88a",
+    "b17c8a1223553beb06c7dc67cdee1693ca07d024",
+    "b99abbe7b010d62e0e2eeb866fddc507bae25dc9",
+    "a6644c742a81abcc5707ceef4c003b581e37f537",
+    "ccbde77266c7923d8f505c75479833414892c72c",
+    "1654333d231cbf827530283c73ae9fc7f2655c42",
+    "c1a81b6b335be5caae646f15be680a80752fcfe1",
+    "5c3ffd74cda0e51129db557d219719893d2025bb",
+    "a4ffe558aa8af035e782bac520cba3ea926c067a",
+    "526336c45d4b64213ed69bba498a2ca44d5f41b5",
+    "72d8d411344e287e9c73b4555d33cfbcfe71bc86",
+    "8e01aa746fe15334e1e1d011dcd491adb255372b",
+    "0840b6404884d3f676d613c992d63432d4275a88"
+   ]
+  },
+  {
+   "round": 114,
+   "commits": 1,
+   "first": 1797757606,
+   "last": 1797757606,
+   "kinds": {
+    "work": 0,
+    "bind": 0,
+    "freeze": 0,
+    "census": 0,
+    "render": 1
+   },
+   "seconds": 0,
+   "overhead": 1,
+   "tail": 0,
+   "tail_renders": 0,
+   "after_census": 0,
+   "after_shas": []
   }
  ]
 }

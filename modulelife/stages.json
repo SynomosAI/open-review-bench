@@ -616,6 +616,21 @@
    "stage": "EXPERIMENTAL"
   },
   {
+   "id": "fg-tida-20261219",
+   "owner": "the maintainer",
+   "since": "2026-12-20",
+   "stage": "EXPERIMENTAL",
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-20",
+     "to": "EXPERIMENTAL",
+     "why": "registered after the v1.3 merge; no requirement names it yet"
+    }
+   ]
+  },
+  {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",
    "history": [
     {
@@ -1889,6 +1904,36 @@
    "owner": "the maintainer",
    "since": "2026-12-07",
    "stage": "EXPERIMENTAL"
+  },
+  {
+   "id": "w3c-agent-identity-20261219",
+   "owner": "the maintainer",
+   "since": "2026-12-20",
+   "stage": "EXPERIMENTAL",
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-20",
+     "to": "EXPERIMENTAL",
+     "why": "registered after the v1.3 merge; no requirement names it yet"
+    }
+   ]
+  },
+  {
+   "id": "w3c-ai-agent-protocol-20261219",
+   "owner": "the maintainer",
+   "since": "2026-12-20",
+   "stage": "EXPERIMENTAL",
+   "exit_criteria": "a requirement that names this module, or a decision to retire it",
+   "history": [
+    {
+     "from": null,
+     "on": "2026-12-20",
+     "to": "EXPERIMENTAL",
+     "why": "registered after the v1.3 merge; no requirement names it yet"
+    }
+   ]
   },
   {
    "exit_criteria": "a requirement that names this module, or a decision to retire it",

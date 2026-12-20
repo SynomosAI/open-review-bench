@@ -774,6 +774,33 @@
    "exit": "write the requirement that names it, or fold it into a module that has one",
    "review_by": "2027-03-01",
    "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-FG-TIDA-20261219",
+   "module": "fg-tida-20261219",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-W3C-AGENT-IDENTITY-20261219",
+   "module": "w3c-agent-identity-20261219",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
+  },
+  {
+   "id": "DEBT-MOD-W3C-AI-AGENT-PROTOCOL-20261219",
+   "module": "w3c-ai-agent-protocol-20261219",
+   "what": "no requirement names this part; it is in the tree and in no promise",
+   "cost": "a part nobody asked for is a part nobody will notice breaking",
+   "exit": "write the requirement that names it, or fold it into a module that has one",
+   "review_by": "2027-03-01",
+   "source": "module"
   }
  ]
 }
