@@ -6,8 +6,7 @@
   "commit": "61fa604a8c58106ec8b0ce45ac4f98a39d3efa30",
   "version": "0.23.0",
   "license": "Apache-2.0",
-  "vectors": "tests/vectors-02 (installed as attenu_guard.vectors draft02)",
-  "installed_version": null
+  "vectors": "tests/vectors-02 (installed as attenu_guard.vectors draft02)"
  },
  "vectors": {
   "set": "tests/vectors-02",

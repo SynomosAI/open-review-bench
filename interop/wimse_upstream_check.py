@@ -98,11 +98,6 @@ def independent_checks(data):
 
 def build():
     from attenu_guard import vectors, wire
-    try:
-        from importlib.metadata import version
-        installed_version = version("attenu-guard")
-    except Exception:  # noqa: BLE001
-        installed_version = None
     vs = vectors.load_vectors_02()
     rows = []
     ref_outcomes = collections.Counter()
@@ -127,7 +122,7 @@ def build():
     return {
         "schema": "orb.wimse-upstream-check/1",
         "checked_on": "2026-12-21",
-        "upstream": dict(UPSTREAM, installed_version=installed_version),
+        "upstream": dict(UPSTREAM),
         "vectors": {"set": "tests/vectors-02", "draft": "02",
                     "count": len(rows), "reference_agrees": len(rows) - len(bad_ref),
                     "reference_disagrees": bad_ref,
@@ -180,11 +175,19 @@ def check():
         return 2
     v = actual["vectors"]
     s = actual["summary"]
+    try:
+        from importlib.metadata import version
+        installed = version("attenu-guard")
+    except Exception:  # noqa: BLE001
+        installed = None
+    pinned_ok = installed in (None, UPSTREAM["version"])
     ok = (v["count"] == 39 and v["reference_agrees"] == 39 and not v["reference_disagrees"]
           and s["accept_vectors"] == 6
           and s["all_accept_have_valid_signatures_and_par_hash"]
           and s["par_hash_vectors_detected_independently"]
-          and bool(s["signature_invalid_is_alg_not_accepted"]))
+          and bool(s["signature_invalid_is_alg_not_accepted"]) and pinned_ok)
+    if not pinned_ok:
+        print("FAIL installed attenu-guard %s is not the pinned %s" % (installed, UPSTREAM["version"]))
     print("upstream vectors=%d reference_agrees=%d accept=%d"
           % (v["count"], v["reference_agrees"], s["accept_vectors"]))
     print("outcomes=%s" % json.dumps(v["outcome_counts"], sort_keys=True))
