@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 838,
+ "files": 846,
  "by_kind": {
   "generated": 44,
   "licence": 1,
   "manifest": 1,
-  "original": 792
+  "original": 800
  },
  "rows": [
   {
@@ -373,6 +373,62 @@
    "licence": "MIT",
    "author": "Xinghua Zhao",
    "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "acceptance_history/2026-12-13_49083047855/SHA256SUMS",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "zhaoxinghua09-cell",
+   "author_email": "zhaoxinghua09-cell@users.noreply.github.com"
+  },
+  {
+   "path": "acceptance_history/2026-12-13_49083047855/acceptance_report.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "zhaoxinghua09-cell",
+   "author_email": "zhaoxinghua09-cell@users.noreply.github.com"
+  },
+  {
+   "path": "acceptance_history/2026-12-13_49083047855/acceptance_report.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "zhaoxinghua09-cell",
+   "author_email": "zhaoxinghua09-cell@users.noreply.github.com"
+  },
+  {
+   "path": "acceptance_history/2026-12-20_50610311132/SHA256SUMS",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "zhaoxinghua09-cell",
+   "author_email": "zhaoxinghua09-cell@users.noreply.github.com"
+  },
+  {
+   "path": "acceptance_history/2026-12-20_50610311132/acceptance_report.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "zhaoxinghua09-cell",
+   "author_email": "zhaoxinghua09-cell@users.noreply.github.com"
+  },
+  {
+   "path": "acceptance_history/2026-12-20_50610311132/acceptance_report.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "zhaoxinghua09-cell",
+   "author_email": "zhaoxinghua09-cell@users.noreply.github.com"
+  },
+  {
+   "path": "acceptance_history/2026-12-20_50610311132/source_run.json",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "zhaoxinghua09-cell",
+   "author_email": "zhaoxinghua09-cell@users.noreply.github.com"
+  },
+  {
+   "path": "acceptance_history/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "zhaoxinghua09-cell",
+   "author_email": "zhaoxinghua09-cell@users.noreply.github.com"
   },
   {
    "path": "acceptance_report.json",

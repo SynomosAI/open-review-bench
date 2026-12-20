@@ -100,8 +100,13 @@ def numbers():
     p = os.path.join(HERE, "interop", "filed.jsonl")
     if os.path.exists(p):
         filed = sum(1 for l in open(p, encoding="utf-8") if l.strip())
-    # 站数从 acceptance.py 自己数出来，不看上一次运行的报告：报告会被任何一次本地重跑改写，
-    acc = len(re.findall(r"^def s_[a-z0-9_]+\(", open(os.path.join(HERE, "acceptance.py"), encoding="utf-8").read(), re.M))
+    # Count the station calls, not the function definitions: one station function
+    # (s_lifecycle) is registered under two names, so "def s_" and "station()"
+    # only happen to agree.  The same reader that preflight uses separates the
+    # all-mode registrations from the --ci ones; 74 defined is not 74 answered.
+    import preflight
+    stations, _opaque = preflight.declared(preflight.HERE / "acceptance.py")
+    acc, acc_ci = len(stations), sum(1 for _name, _line, local_only in stations if not local_only)
     rm = json.load(open(os.path.join(HERE, "roles", "role-map.json"), encoding="utf-8"))
     th = {k: 0 for k in ("phase", "no-trust", "unit-of-interop", "none")}
     for c in cards:
@@ -117,6 +122,7 @@ def numbers():
         "covered": verdicts["covered"], "analogous": verdicts["analogous"], "absent": verdicts["absent"],
         "filings": filed,
         "acceptance": str(acc) if acc else "not defined",
+        "acceptance_ci": str(acc_ci) if acc else "not defined",
         "contributions": len(rm["contributions"]),
         "assigned": sum(1 for c in rm["contributions"] if c["owner"] != "unassigned"),
         "th_phase": th["phase"], "th_notrust": th["no-trust"], "th_unit": th["unit-of-interop"],
@@ -134,7 +140,7 @@ BLOCK = """<!-- counts:start -->
 | sealed records | {records} |
 | rows in the interoperability table | {rows_total} ({covered} covered, {analogous} analogous, {absent} absent) |
 | outside filings (someone who is not us) | **{filings}** |
-| acceptance stations defined (last run: `acceptance_report.md`) | {acceptance} |
+| acceptance stations registered (all modes) | {acceptance} — `--ci` runs {acceptance_ci}; `pinned theory texts` is local-only |
 | cards that illustrate a claim on the theory page | {th_linked} of {cards} ({th_phase} on §1 phase, {th_notrust} on §2 no-trust, {th_unit} on §3 unit-of-interop; {th_none} on no claim) |
 | contribution packages, assigned | {contributions}, {assigned} assigned |
 | directories the counts skip, declared with reasons in `panorama/ignored.json` | {declared_skips} |

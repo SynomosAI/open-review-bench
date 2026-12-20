@@ -21,6 +21,17 @@
    "covered": true
   },
   {
+   "id": "acceptance_history",
+   "path": "acceptance_history",
+   "kind": "package",
+   "requirements": [],
+   "outcomes": [],
+   "purpose": "",
+   "why_here": "",
+   "contracts": [],
+   "covered": false
+  },
+  {
    "id": "adoption",
    "path": "adoption",
    "kind": "package",

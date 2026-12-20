@@ -4,11 +4,11 @@ Rendered by `python ip/ip.py --render` from git history, `ip/classify.json` and 
 
 | | |
 |---|---|
-| tracked files | 838 |
+| tracked files | 846 |
 | class: generated | 44 |
 | class: licence | 1 |
 | class: manifest | 1 |
-| class: original | 792 |
+| class: original | 800 |
 | licence | MIT, one licence for the whole tree |
 | copyright holder | Steven Zhao |
 
@@ -26,6 +26,7 @@ Every file is in one class, and the class decides what a reader may assume:
 | name | role | terms |
 |---|---|---|
 | Steven Zhao | author and maintainer | DCO 1.1 style sign-off |
+| zhaoxinghua09-cell | GitHub account of the same author and maintainer (not a separate contributor) | same holder as Steven Zhao; no separate copyright claim |
 | SynomosAI | commit identity used by automation under the same holder | same holder as Steven Zhao |
 | bench-record | commit identity used for records written by the bench itself | same holder as Steven Zhao |
 

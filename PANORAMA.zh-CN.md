@@ -21,6 +21,26 @@ English: [PANORAMA.md](PANORAMA.md) · [machine translation](https://github-com.
 
 别的都不必先碰。剩下那些脚本，是留给"凭什么信你"这个问题的，不是第一天要用的。
 
+## 计数（与 `PANORAMA.md` 同一套，2026-12-20）
+
+| 东西 | 数量 |
+| --- | --- |
+| 仓库里的 Python 脚本 | 191 |
+| Markdown 页面 | 287 |
+| 带相似对照对的缺口卡 | 23 / 23 对 |
+| 封存记录 | 7 |
+| 互操作表行数 | 12（3 covered，6 analogous，3 absent） |
+| 外部提交（不是我们的人） | **0** |
+| 登记的验收站（全部模式） | 74 — `--ci` 跑 73；`pinned theory texts` 只在本机跑 |
+| 在理论页展示某个主张的卡片 | 23 张里的 15 张（§1 phase 5、§2 no-trust 7、§3 unit-of-interop 3；无主张 8） |
+| 贡献包，已分配 | 9 个，8 个已分配 |
+| 计数跳过、在 `panorama/ignored.json` 里声明理由的目录 | 10 |
+
+这里说的 74 是 `acceptance.py` 中登记的 `station(...)` 调用；`--ci` 实际要求 73 项，因为
+`pinned theory texts` 需要只在本机的输入。12-20 的 CI 运行 50610311132 是 73/73；
+12-13 的 73 份报告仍按字节保存在 `acceptance_history/`。后者是历史基线，不是 12-20 树的测量。
+这套数字由 `python panorama.py` 从树中重新算出；`python panorama.py --check` 只机器校验英文页。
+
 ## 四层，各自为什么存在
 
 | 层 | 内容 | 存在理由 | 可否增长 |

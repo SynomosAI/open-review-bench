@@ -4,9 +4,9 @@ Measured on 2026-12-13, from `python complexity/complexity.py --check`. This pag
 
 | | count |
 |---|---|
-| packages and root scripts on disk | 133 |
+| packages and root scripts on disk | 134 |
 | covered by at least one requirement | 55 |
-| covered by no requirement (in the debt register) | 78 |
+| covered by no requirement (in the debt register) | 79 |
 | core (three or more requirements depend on them) | 12 |
 | requirements | 167 |
 
@@ -52,6 +52,7 @@ These are not failures; they are parts that arrived before the requirement regis
 
 | module | kind |
 |---|---|
+| acceptance_history | package |
 | aikr-trust-kr-check | package |
 | ambassador_review.py | script |
 | angles.py | script |
