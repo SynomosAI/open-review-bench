@@ -154,6 +154,27 @@ fetch history and the staleness rules:
     python3 interop/wimse_status_vectors.py --check
 
 All 27 outcomes and reasons match. This adds coverage for ORB's `revoked entry` case.
-`replayed token` still has no public vector (the ezell interop profile names NEG-11/NEG-12 but
-publishes none), and step 6 has no vector either. These are visado's own vectors, so this is an
-independent implementation scoring them — not WIMSE conformance and not an outside review.
+For the ASOR delegation chain `replayed token` still has no public vector, and step 6 has no vector
+either. These are visado's own vectors, so this is an independent implementation scoring them —
+not WIMSE conformance and not an outside review.
+
+## Adjacent material: ezell interop-profile fixtures (not ASOR coverage)
+
+A different WIMSE-adjacent draft, `draft-ezell-wimse-delegation-interop-profile` -01, does have
+executable fixtures. Its working repo is
+<https://github.com/webMethodMan/wimse-delegation-interop-profile> (23 JSON fixtures: 7 positive,
+16 negative). Its reference verifier Citadel (<https://github.com/webMethodMan/citadel-protocol>)
+ships a conformance test that runs a 22-fixture snapshot (4 positive, 16 negative, 2 retry) and
+asserts every expected verdict. On 2026-12-21 that suite passed in a Rust 1.88 container
+(`cargo test -p citadel-verifier --test wimse_interop_01`: 5 tests passed, including 22 seed
+fixtures, 3 EMILIA stop cases and 3 concurrency/recovery tests; the newer 23-fixture set was not
+re-run).
+
+Those fixtures do exercise **DPoP holder binding** (POS-01, NEG-06 holder mismatch, NEG-07 ath
+mismatch, NEG-08a, RUN-D replayed proof) and **single-use jti replay** (NEG-10a committed replay →
+`grant-replayed`, RUN-D replayed proof → 401, NEG-10b/c in-flight and ambiguous retry), plus
+revocation (NEG-11) and stale status (NEG-12). But they belong to the ezell profile — grant chain
+and single-use jti semantics, not the `draft-asor-wimse-agent-delegation-chain` JWT chain — and
+come from the same author family. They are therefore **not counted** in
+`interop/proof_coverage.json` and do not change ORB's seven ABSENT chains. Using them would need
+an adapter or an independent Python check of their semantics.

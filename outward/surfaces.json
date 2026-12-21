@@ -290,9 +290,9 @@
   ]
  },
  "urls": {
-  "count": 150,
+  "count": 152,
   "by_domain": {
-   "github.com": 85,
+   "github.com": 87,
    "github-com.translate.goog": 13,
    "raw.githubusercontent.com": 5,
    "www.legislation.gov.uk": 5,
@@ -681,6 +681,12 @@
    ],
    "https://github.com/w3c-cg/aikr/pull/35": [
     "aikr-trust-kr-check/SOLUTIONS.md"
+   ],
+   "https://github.com/webMethodMan/citadel-protocol": [
+    "docs/runbook-proof-gap.md"
+   ],
+   "https://github.com/webMethodMan/wimse-delegation-interop-profile": [
+    "docs/runbook-proof-gap.md"
    ],
    "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/blob/main/runs/self/20261129-abisheak.md": [
     "REPORTS.md"
