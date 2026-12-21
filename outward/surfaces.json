@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 283,
+  "count": 284,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -229,6 +229,7 @@
    "interop-report.zh-CN.md",
    "interop/FILING.md",
    "interop/FILING.zh-CN.md",
+   "interop/WIMSE-STATUS-VECTORS-NOTICE.md",
    "interop/merged.md",
    "interop/upstream-report.md",
    "interop/upstream-report.zh-CN.md",
@@ -289,9 +290,9 @@
   ]
  },
  "urls": {
-  "count": 149,
+  "count": 150,
   "by_domain": {
-   "github.com": 84,
+   "github.com": 85,
    "github-com.translate.goog": 13,
    "raw.githubusercontent.com": 5,
    "www.legislation.gov.uk": 5,
@@ -599,6 +600,9 @@
    ],
    "https://github.com/christiaan839-beep/verifiable-receipts/issues/57": [
     "REPORTS.md"
+   ],
+   "https://github.com/dyokto/visado": [
+    "interop/WIMSE-STATUS-VECTORS-NOTICE.md"
    ],
    "https://github.com/fg-tida-wg0/use-cases/issues/75#issuecomment-7753308765": [
     "fg-tida-20261216/README.md"

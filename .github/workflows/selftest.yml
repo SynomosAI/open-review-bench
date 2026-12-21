@@ -502,6 +502,11 @@ jobs:
           python3 interop/wimse_upstream_check.py --selftest
           python3 interop/wimse_upstream_check.py --check
 
+      - name: independently check the 27 visado step-7 status-list vectors in Python
+        run: |
+          python3 interop/wimse_status_vectors.py --selftest
+          python3 interop/wimse_status_vectors.py --check
+
       # Until now the report kept at the root was one a laptop wrote: it named a commit no run had
       # tested, said the tree was dirty, and named no workflow. The station that quotes it could not
       # tell. This one can: the file must be from a run that had a workflow, a clean tree, and a

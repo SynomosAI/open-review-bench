@@ -759,9 +759,15 @@
    "path": "interop/wimse_upstream_check.py",
    "what": "replays the WIMSE draft -02 upstream vectors (attenu-guard) and cross-checks crypto layers with stdlib HS256",
    "why_out_of_scope": "a read-only replay of a third-party vector set; its counts are derived from the installed attenu-guard 0.23.0 vectors and it is exercised by CI + selftest; it adds no ORB guarantee about our own seven chains"
+  },
+  {
+   "category": "checker",
+   "path": "interop/wimse_status_vectors.py",
+   "what": "independent Python reimplementation of WIMSE step 7 (Token Status List) run against visado's 27 status-list vectors",
+   "why_out_of_scope": "a read-only replay of a third-party vector set; it adds no ORB guarantee about our own seven chains and is exercised by CI + selftest; the vectors are visado's own and not a WIMSE conformance set"
   }
  ],
- "panorama_style_count": 193,
+ "panorama_style_count": 194,
  "requirements": null,
- "scripts_counted": 219
+ "scripts_counted": 220
 }

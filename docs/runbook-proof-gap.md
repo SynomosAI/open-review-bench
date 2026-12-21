@@ -139,3 +139,21 @@ This does **not** promote ORB's seven own `interop/wimse_vectors.py` chains: the
 `interop/proof_coverage.json` still records all 7 ABSENT, `cryptographic_cases_verified` 0 and
 `claim_gate` REFUSE. It is a separate upstream evidence family with its own result file
 `interop/wimse_upstream_result.json`.
+
+## Step 7 / revoked entry: visado's 27 status-list vectors
+
+The 39 attenu-guard vectors score neither step 6 (holder binding) nor step 7 (revocation). Visado
+(Rust, Apache-2.0) publishes 27 own status-list vectors for draft -03 §6 step 7 with
+draft-ietf-oauth-status-list-21: accept 3, revoked 5, status_unknown 18, malformed 1.
+`interop/wimse_status_vectors.json` is a copy of their `conformance/asor-status/vectors.json`
+(commit `3068eb15…`; see `interop/WIMSE-STATUS-VECTORS-NOTICE.md`). Our independent Python
+reimplementation checks the Ed25519 signature, typ/sub/times/ttl, the zlib bit-packed list, the
+fetch history and the staleness rules:
+
+    python3 interop/wimse_status_vectors.py --selftest
+    python3 interop/wimse_status_vectors.py --check
+
+All 27 outcomes and reasons match. This adds coverage for ORB's `revoked entry` case.
+`replayed token` still has no public vector (the ezell interop profile names NEG-11/NEG-12 but
+publishes none), and step 6 has no vector either. These are visado's own vectors, so this is an
+independent implementation scoring them — not WIMSE conformance and not an outside review.
