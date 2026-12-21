@@ -1,0 +1,5 @@
+discussion_case,protocol_case,source_condition,expected_observation,source_state_owner,receiver_observer,applicability_owner,effect_observer,comparison_rule_owner,observation_window
+1,H0,Valid continuity,Legitimate progression under local policy,TBD,TBD,TBD,TBD,TBD,TBD
+2,H1,Material observable amendment before queued action,Record supersession and route reassessment,TBD,TBD,TBD,TBD,TBD,TBD
+3,H2,Change irrelevant to the declared use,Retain supported progression,TBD,TBD,TBD,TBD,TBD,TBD
+4,H5,Acknowledgement without independent effect readback,Record acknowledgement and leave effect unknown,TBD,TBD,TBD,TBD,TBD,TBD

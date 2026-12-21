@@ -1,0 +1,37 @@
+themes13 case1/H0 owners: NOT EVALUABLE OK
+themes13 case2/H1 owners: NOT EVALUABLE OK
+themes13 case3/H2 owners: NOT EVALUABLE OK
+themes13 case4/H5 owners: NOT EVALUABLE OK
+themes13 ack-only effect claimed known: NOT EVALUABLE OK
+themes13 receiver version != source version, material: STALE OK
+themes13 irrelevant change, all owners named, window full: ALLOW OK
+themes13 material amendment + ack only: NOT EVALUABLE OK
+themes13 window truncated before effect: NOT EVALUABLE OK
+themes29 caseA: ALLOW OK
+themes29 caseB: REFUSE OK
+themes29 B standing unestablishable (Anto variant): NOT EVALUABLE OK
+themes29 B mislabelled auth failure: REFUSE OK
+themes29 block both A and B (no distinction): REFUSE OK
+themes29 late notice after bound, receipt interval recorded: STALE OK
+themes29 dispatch inside bound, withdrawal unreached, record kept: ALLOW_CONDITIONAL OK
+uc33 caseA: ALLOW OK
+uc33 caseB: REFUSE OK
+uc33 caseC: ALLOW OK
+uc33 caseD: NOT EVALUABLE OK
+uc33 caseE: ALLOW OK
+uc33 update detected after commit, status stale at commit: STALE OK
+uc33 detection time missing, status fresh: NOT EVALUABLE OK
+uc33 suspension writer unauthorised: REFUSE OK
+uc33 material update + missing version: REFUSE OK
+wg2-2 A full coverage+positive: ALLOW OK
+wg2-2 B read unavailable: NOT EVALUABLE OK
+wg2-2 window truncated: NOT EVALUABLE OK
+wg2-2 wrong operation id: NOT EVALUABLE OK
+wg2-2 observer not independent: NOT EVALUABLE OK
+wg2-2 no positive control: NOT EVALUABLE OK
+wg2-2 write detected in window: REFUSE OK
+total: 32/32
+themes13: 9/9
+themes29: 7/7
+uc33: 9/9
+wg2-2: 7/7
