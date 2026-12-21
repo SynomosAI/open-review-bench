@@ -1,9 +1,9 @@
 {
  "note": "One anonymous GET per declared URL, from one machine on one day. 200 means the server answered; it does not mean the page still says what we cite it for. 2026-12-21: targeted refresh of newly declared URLs only; earlier rows keep their checked_at.",
- "probed_at": "2026-12-21T08:12:07+08:00",
- "universe": 150,
+ "probed_at": "2026-12-21T08:36:17+08:00",
+ "universe": 152,
  "counts": {
-  "reached": 96,
+  "reached": 98,
   "answered_error": 1,
   "unreachable_this_run": 53,
   "login_door": 2,
@@ -1953,6 +1953,28 @@
    "status": 200,
    "final_url": "https://github.com/dyokto/visado",
    "bytes": 332248,
+   "door": false,
+   "outcome": "reached"
+  },
+  {
+   "url": "https://github.com/webMethodMan/citadel-protocol",
+   "checked_at": "2026-12-21T08:36:14+08:00",
+   "looks": 1,
+   "errors": [],
+   "status": 200,
+   "final_url": "https://github.com/webMethodMan/citadel-protocol",
+   "bytes": 360123,
+   "door": false,
+   "outcome": "reached"
+  },
+  {
+   "url": "https://github.com/webMethodMan/wimse-delegation-interop-profile",
+   "checked_at": "2026-12-21T08:36:16+08:00",
+   "looks": 1,
+   "errors": [],
+   "status": 200,
+   "final_url": "https://github.com/webMethodMan/wimse-delegation-interop-profile",
+   "bytes": 261752,
    "door": false,
    "outcome": "reached"
   }
