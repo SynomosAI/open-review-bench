@@ -216,3 +216,17 @@ Thank you, complete list: Lucas Bailey, Brennan Zambo, Konrad Gruszka, Kashish K
 - 2026-12-15 — issue #78 by zhaoxinghua09-cell: [review] EXT-AI-PROVIDER-436 cross-provider external AI review at pinned commits
 - 2026-12-17 — issue #107 by zambodotdev: Case drop: AER-1 anchor-not-checked, the not checked vs rejected trap (kit 1.6.2)
 - 2026-12-18 — issue #108 by zhaoxinghua09-cell: acceptance on main d6a2e9a: 69/74 on Windows and Linux (4 FAIL, 1 N/A)
+
+## Same-operator run 2026-12-22: five new sister repositories (not outside reruns)
+
+Run by the maintainer's own operator, Linux x86_64, Python 3.12.3, 2026-12-22; double runs byte-identical (lgd-lab manifest timestamps excepted). These rows do not count as outside reruns or adoption.
+
+| Repository (pin) | Result | Negative control / gap |
+|---|---|---|
+| attestrail `1e5a9ec` | fg-tida propagation 25/25 PASS | N1–N3 negative controls included; aae enumerate not run (needs out-of-repo vectors) |
+| lgd-evaluation-report-v1 `3b47764` | verify 4/4 PASS, MANIFEST 22/22 | tamper controls rejected; fixtures/runner FAIL (missing FX-003/FX-004 files), CI does not run fixtures |
+| d4-conformance `909884b` | cert-state invariants 6/6 (576 combos), drill 6/6 | negctl 8/8; headline 29/29 not rerunnable from clone (missing external `_drafts/` inputs) |
+| uibc-independent-verifier `174ad68` | crosswalk check OK (31 items) | negctl 13/13; matrix 0/12 (missing `../vectors`); same-operator, covers 6/19 items — not a second implementation |
+| lgd-lab `1e97667` | snapshot 108 passed, check_numbers OK (124 items) | runner/security/docker 16 items not run (need pinned ORB/AITB checkouts + Docker) |
+
+Improvement list handed to the seats the same day: ship missing fixture files and run them in CI; vendor external inputs into d4-conformance and uibc-independent-verifier so an outsider can finish the clone; pin attestrail commands, add LICENSE, time the sixty-second claim; reconcile lgd-lab counts (97 vs 108/124); publish the flywheel pieces.
