@@ -1,0 +1,1 @@
+Slack three 2026-12-23: Muhammad brightness+hash tools (12/12,15/15,39/39,14/14) and Cleiton 27 chain (27/27, 229 split 54/129/43/3), pinned be6a63fb, lab E1 ALLOW / independent NOT EVALUABLE / tampered REFUSE, gate PASS, same-operator, original Cleiton/Azat verifiers not run.
