@@ -1,5 +1,5 @@
 {
- "commit": "d6b628e150eb36a169f9d3aed01302ee1cdabc2d",
+ "commit": "9c862b4dc7a1a5691a198f152d0d89ff663c62d7",
  "entries": {
   ".gitattributes": "62d74cb529f59049527238f3fc0ea69139a48a7e",
   ".github/ISSUE_TEMPLATE/claim.yml": "c77ea613e84695194fa759067bfcb3da168a70b2",
@@ -385,6 +385,9 @@
   "fg-tida-20261219/aims191-clock-extension/run-extension-20261219.txt": "9485f986f24e96dd0e161836f0daa5469666c2f4",
   "fg-tida-20261219/aims191-clock-extension/run-original-20261219.txt": "2d73242c365fee0fc2427de9b55bbefe9a3f063c",
   "fg-tida-20261219/hard_rows_check.py": "77c85f60bc772f088d6267eedc26ee6d55bb3660",
+  "fg-tida-20261222/README.md": "314382fd101e351aec0f45108f192e90cdace9ef",
+  "fg-tida-20261222/RUN.txt": "0b16046965f603fd858cf3f350eb264f8f58b224",
+  "fg-tida-20261222/propagation_check.py": "b5fb1f018ad1934124917b6b46dc2c24ab6a21a4",
   "fg-tida-geneva-terms/README.md": "0f1d9d1842828f64ce70d6f8f9fefa4c221d571a",
   "fg-tida-geneva-terms/term_check.py": "09a3d833824584c51e0a7218ecc40dfcd9ba2444",
   "fg-tida-geneva-terms/terms-import.csv": "f6b01034890d51dc470eee30ea3534220b192667",
@@ -517,12 +520,12 @@
   "outreach_check.py": "6d16e4cf76c2528c97b7fee0d50caab9fee5a505",
   "outward/answer-receipts.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
   "outward/answers/690ef959ec4c.json": "64ea63076267bd093b7cb76e4ca1870e7bca78db",
-  "outward/archive-checks.jsonl": "985138c6e11435a66736f301d8454775cdffab56",
+  "outward/archive-checks.jsonl": "e7260bcaf7ee8ee543ac5240c5753ab59988e35e",
   "outward/last-probe.json": "8353a645a7424779db86fd1319b7051eebf38512",
   "outward/ledger-dual.txt": "98be29812cdffcd0f5763a717f6b9f8b26f78d97",
   "outward/maintainers-history.json": "0925e0ae1aac38c955d61450c5eb297950fdb1f7",
   "outward/outside-runs.jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-  "outward/shipped-archives.jsonl": "7ddd5ba6ccd074c516627a278b3452abfdb97ef3",
+  "outward/shipped-archives.jsonl": "35af928ed5c1dd8cacac0171b0268e9ee0b42077",
   "outward/surfaces.json": "5b435789ad576135f7c64cb01a7583a8765df1a9",
   "outward_check.py": "7b39418c824d4ead8a8f485227c34d0848ed7aa0",
   "outward_gate.py": "97787c77c29905c7b1b2d097f33ac076b3a83a63",
@@ -545,8 +548,8 @@
   "publish/explain.md": "9e1b52357dc672536b304c97c6e618be45757cfa",
   "publish/freeze.py": "c4bca45bbccf15ce10b6e55660ffd7b3c11fbb67",
   "publish/freeze_api.py": "8252cc5879e17fc0693d325220bc6be33f7ff35e",
-  "publish/inventory.json": "3507a87e8bfc2589f0b93ea6e7d1ea675497b20d",
-  "publish/ledger.jsonl": "dfa10d47d9d479b5f7bc334b2b6e9977d24de87e",
+  "publish/inventory.json": "1228451c014e7674678f0543bfee90746b2048b2",
+  "publish/ledger.jsonl": "a050b4b490046653f1fa218132b6ce53f121fc7a",
   "publish/manifest.py": "12114a8fe52d36451dd6e730ea85e01b28201b3e",
   "publish/ownership.json": "192d38936bd61356f6385ef8975dbe9f4c2b8a51",
   "publish/release-loop.json": "9155b8a66275a6f9cea0e0a92063f489199a7478",
@@ -859,14 +862,14 @@
   "zh_cover.py": "145fe9bda1af9ba33e8d1531a4565589fc660cc7",
   "zh_drift.py": "d9c0931c3ffcb5042de4c4ef5ec5cb8b6242ba56"
  },
- "files": 857,
- "note": "census v343: docs record adjacent ezell interop-profile fixtures; outward receipt refreshed",
+ "files": 860,
+ "note": "census v344: fg-tida-20261222 propagation check \u2014 three rows (read / unread reuse / attempted-empty), three negative controls, 25/25 PASS, same-operator synthetic",
  "previous": {
-  "blob": "3507a87e8bfc2589f0b93ea6e7d1ea675497b20d",
-  "commit": "d6b628e150eb36a169f9d3aed01302ee1cdabc2d"
+  "blob": "1228451c014e7674678f0543bfee90746b2048b2",
+  "commit": "9c862b4dc7a1a5691a198f152d0d89ff663c62d7"
  },
  "ref": "main",
  "repo": "SynomosAI/open-review-bench",
- "tree": "560da304628c50643c095ac63b759019f9b6b372",
- "version": 343
+ "tree": "5647c2ec3ec0385819853fcb2e6d887aaeaadf47",
+ "version": 344
 }
