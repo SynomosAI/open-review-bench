@@ -1,7 +1,7 @@
 {
  "note": "Derived from the repository itself. A page, a URL, a command that a stranger is told to type. Nothing else is outward.",
  "pages": {
-  "count": 284,
+  "count": 285,
   "items": [
    "AGENTS.md",
    "COMPETITORS.md",
@@ -221,6 +221,7 @@
    "fg-tida-20261219/README.md",
    "fg-tida-20261219/aims191-clock-extension/README.md",
    "fg-tida-20261219/aims191-clock-extension/RUN-20261219.md",
+   "fg-tida-20261222/README.md",
    "fg-tida-geneva-terms/README.md",
    "finance_report.md",
    "gap-cards/gap_cards.md",

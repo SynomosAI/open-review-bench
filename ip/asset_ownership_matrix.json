@@ -1,11 +1,11 @@
 {
  "note": "One row per tracked file: what class it is in, what licence it carries, who first committed it, and for generated files the command that wrote it. Rendered by `python ip/ip.py --render`; --check refuses a stale copy.",
- "files": 857,
+ "files": 860,
  "by_kind": {
   "generated": 44,
   "licence": 1,
   "manifest": 1,
-  "original": 811
+  "original": 814
  },
  "rows": [
   {
@@ -2713,6 +2713,27 @@
   },
   {
    "path": "fg-tida-20261219/hard_rows_check.py",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261222/README.md",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261222/RUN.txt",
+   "kind": "original",
+   "licence": "MIT",
+   "author": "Xinghua Zhao",
+   "author_email": "zhaoxinghua09@gmail.com"
+  },
+  {
+   "path": "fg-tida-20261222/propagation_check.py",
    "kind": "original",
    "licence": "MIT",
    "author": "Xinghua Zhao",
