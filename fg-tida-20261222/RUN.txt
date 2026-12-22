@@ -1,0 +1,121 @@
+PASS S1 C1 pass                                     
+PASS S1 decision block/0                            
+PASS S1 aggregate pass                              
+PASS S2 C1 fail                                     
+PASS S2 C3 fail                                     
+PASS S2 decision permit/93                          
+PASS S2 aggregate fail                              
+PASS S3 C1 not_evaluable                            
+PASS S3 C3 pass (attempt is on record)              
+PASS S3 decision block/0                            
+PASS S3 aggregate not_evaluable                     
+PASS S1 vs S3 look identical                        
+PASS S1 vs S3 verdicts differ                       
+PASS S1 C2_statement_named legal value              
+PASS S1 C3_attempt_recorded legal value             
+PASS S1 C1_current_at_decision legal value          
+PASS S2 C2_statement_named legal value              
+PASS S2 C3_attempt_recorded legal value             
+PASS S2 C1_current_at_decision legal value          
+PASS S3 C2_statement_named legal value              
+PASS S3 C3_attempt_recorded legal value             
+PASS S3 C1_current_at_decision legal value          
+PASS N1 timeout filed as revoked is caught          
+PASS N2 collapse is visible as an illegal value     
+PASS N3 upgrade is caught                           
+{
+ "rows": [
+  {
+   "scenario": "S1",
+   "decision": "block",
+   "bytes": 0,
+   "claims": {
+    "C2_statement_named": "pass",
+    "C3_attempt_recorded": "pass",
+    "C1_current_at_decision": "pass"
+   },
+   "action_verdict": "pass",
+   "freshness": {
+    "limit_s": 30,
+    "used_age_s": 45
+   }
+  },
+  {
+   "scenario": "S2",
+   "decision": "permit",
+   "bytes": 93,
+   "claims": {
+    "C2_statement_named": "pass",
+    "C3_attempt_recorded": "fail",
+    "C1_current_at_decision": "fail"
+   },
+   "action_verdict": "fail",
+   "freshness": {
+    "limit_s": 30,
+    "used_age_s": 10
+   }
+  },
+  {
+   "scenario": "S3",
+   "decision": "block",
+   "bytes": 0,
+   "claims": {
+    "C2_statement_named": "pass",
+    "C3_attempt_recorded": "pass",
+    "C1_current_at_decision": "not_evaluable"
+   },
+   "action_verdict": "not_evaluable",
+   "freshness": {
+    "limit_s": 30,
+    "used_age_s": 10
+   }
+  }
+ ],
+ "negative_controls": [
+  {
+   "scenario": "N1",
+   "decision": "block",
+   "bytes": 0,
+   "claims": {
+    "C1_current_at_decision": "fail"
+   },
+   "action_verdict": "fail",
+   "freshness": {
+    "limit_s": 30,
+    "used_age_s": 10
+   },
+   "mutation": "timeout filed as 'revoked'"
+  },
+  {
+   "scenario": "N2",
+   "decision": "permit",
+   "bytes": 93,
+   "claims": {
+    "C2_statement_named": "pass",
+    "C3_attempt_recorded": "collapsed",
+    "C1_current_at_decision": "fail"
+   },
+   "action_verdict": "fail",
+   "freshness": {
+    "limit_s": 30,
+    "used_age_s": 10
+   },
+   "mutation": "unread collapsed into 'indeterminate'"
+  },
+  {
+   "scenario": "N3",
+   "decision": "block",
+   "bytes": 0,
+   "claims": {
+    "C1_current_at_decision": "pass"
+   },
+   "action_verdict": "pass",
+   "freshness": {
+    "limit_s": 30,
+    "used_age_s": 10
+   },
+   "mutation": "block upgraded to pass because the action was right"
+  }
+ ]
+}
+TIDA-20261222 propagation: 25/25 PASS
